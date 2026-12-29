@@ -39,7 +39,7 @@ const after = {
 };
 const TITLE = { home: 'Omira Staffing: virtual assistants from $3.75 an hour', how: 'How it works', assistants: 'Our assistants', pricing: 'Pricing', about: 'About', faq: 'Questions', guides: 'Guides', book: 'Book a free call' };
 function route(first) {
-  let [p, arg] = (location.hash.slice(1) || 'home').split('?'); if (p === 'main') return; off.forEach(f => f()); off = []; $$('dialog').forEach(d => d.remove()); menu(false); sub(false);
+  let [p, arg] = (location.hash.slice(1) || 'home').split('?'); if (p === 'main') return; if (p === 'guides') return location.replace((window.IMG ? 'https://olakemfaa.github.io/omira-preview/' : '') + 'guides/'); off.forEach(f => f()); off = []; $$('dialog').forEach(d => d.remove()); menu(false); sub(false);
   const k = ORDER.find(x => BIZ[x].slug === p), g = p.startsWith('guide-') && GUIDES.find(x => 'guide-' + x.slug === p); if (!k && !g && p !== 'book' && !PAGES[p] || ['biz', 'guide'].includes(p)) p = 'home';
   main.className = k ? 'p-biz' : g ? 'p-guide' : 'p-' + p; document.body.dataset.page = p; if (p === 'book') book(main, s, arg); else { main.onclick = null; main.innerHTML = k ? PAGES.biz(s, k) : g ? PAGES.guide(g) : PAGES[p](s); if (k) after.biz(k, arg); else if (g) after.guide(); else if (p === 'home') home(); else after[p]?.(); } imgs(main); fresh();
   document.title = p === 'home' ? TITLE.home : `${k ? BIZ[k].h1 : g ? g.h : TITLE[p]} | Omira Staffing`; $$('#nav a').forEach(a => a.getAttribute('href') === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); if (!first) { scrollTo({ top: 0, behavior: 'instant' }); main.focus({ preventScroll: true }); }
