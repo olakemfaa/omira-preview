@@ -1,8 +1,8 @@
 // The guide pages: menu, moving backgrounds, and one hands-on piece per guide. Every word is already in the page; this only shows and hides it.
-import { paint } from './life.js'; import { BIZ, ORDER, RATE } from './data.js'; import { icon } from './pick.js';
+import { paint } from './life.js'; import { BIZ, ORDER, RATE, at } from './data.js'; import { icon } from './pick.js';
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], calm = matchMedia('(prefers-reduced-motion:reduce)').matches, main = $('#main'), usd = (n, d = 0) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const up = $('.logo').getAttribute('href').split('#')[0], fill = i => i.style.setProperty('--p', (i.value - i.min) / (i.max - i.min) * 100 + '%');
-$('#indm').innerHTML = `<p>Industries we serve</p>` + ORDER.map(k => `<a href="${up}#${BIZ[k].slug}"><i>${icon(k)}</i>${BIZ[k].name}</a>`).join('');
+$('#indm').innerHTML = `<p><a href="${up}industries/">Industries we serve</a></p>` + ORDER.map(k => `<a href="${up}${at(k)}"><i>${icon(k)}</i>${BIZ[k].name}</a>`).join('');
 const menu = v => { $('#nav').classList.toggle('open', v); $('#burger').setAttribute('aria-expanded', v); $('#burger').textContent = v ? 'Close' : 'Menu'; }, sub = v => { $('#indm').hidden = !v; $('#ind').setAttribute('aria-expanded', v); };
 $('#burger').onclick = () => menu(!$('#nav').classList.contains('open')); $('#ind').onclick = e => { e.stopPropagation(); sub($('#indm').hidden); }; document.addEventListener('click', e => { if (!e.target.closest('.sub')) sub(false); }); addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#indm').hidden) $('#ind').focus(); sub(false); menu(false); } });
 document.addEventListener('input', e => { if (e.target.type === 'range') fill(e.target); });

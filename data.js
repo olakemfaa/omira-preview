@@ -189,3 +189,4 @@ export const FAQ = [
     ['What happens if we stop?', 'We hand back everything they were working on, written down, and every login is closed.'],
   ]],
 ];
+export const at = k => globalThis.IMG ? '#' + BIZ[k].slug : `industries/${BIZ[k].slug}/`;
