@@ -45,7 +45,7 @@ export const PLANS = [['Price an hour', '$3.75', '$4.75'], ['Hours a month', '16
 
 // Guide blocks: string = opening, h = heading, p = paragraph, job = one handed-over job, say = words to copy, check = checklist, table, tool.
 export const GUIDES = [
-  { slug: 'tasks-to-hand-over', art: 'list', h: '7 jobs to hand over first', d: 'In the order we’d let them go, with what to give your assistant for each one.', has: 'Job picker, message to copy, checklist', body: [
+  { slug: 'tasks-to-hand-over', path: 'tasks-to-hand-to-a-virtual-assistant', art: 'list', h: '7 jobs to hand over first', d: 'In the order we’d let them go, with what to give your assistant for each one.', has: 'Job picker, message to copy, checklist', body: [
     'If you run a small business you probably do three jobs: the work you’re paid for, winning customers, and the admin that holds it together. The third is the easiest to hand over, as long as you do it in the right order.',
     { h: 'How to pick the first one', p: 'Start with a job that happens every week, follows the same steps each time, and won’t sink you if it’s done a little differently. Leave the once-a-year jobs alone. You’d spend longer explaining them than doing them.' },
     { tool: 'pick' },
@@ -59,7 +59,7 @@ export const GUIDES = [
     { say: ['The message that hands over a job', 'Hi, from Monday I’d like you to take over [the job]. I normally do it [when], and it takes me about [how long]. Here’s one I did last week that I was happy with: [link]. Go ahead without asking when [the normal case]. Check with me first if [the unusual case]. It’s done when [what finished looks like].'] },
     { check: ['Before you hand anything over', ['Do the job once while recording your screen and talking', 'Save two finished examples you were happy with', 'Write down what needs your yes', 'Give them their own login, not yours', 'Put a 10-minute check-in on Friday’s calendar']] },
     { h: 'What to keep', p: 'Your prices, your hiring, your bank account, and the customers who’d be hurt not to hear from you. Handing over the rest is what gives you time for those.' }] },
-  { slug: 'what-admin-costs', art: 'clock', h: 'What is admin really costing you?', d: 'Put a yearly number on it with one week, a pen and the calculator below.', has: 'Calculator, one-week log, checklist', body: [
+  { slug: 'what-admin-costs', path: 'what-admin-really-costs', art: 'clock', h: 'What is admin really costing you?', d: 'Put a yearly number on it with one week, a pen and the calculator below.', has: 'Calculator, one-week log, checklist', body: [
     'Admin feels small because it comes in small pieces: a call here, an invoice there. It never arrives as a bill, so most owners have no idea what it adds up to.',
     { h: 'Step 1: Write down one week', p: 'Keep a sheet of paper by the phone. Each time you do something a customer isn’t paying for, write when you started, when you stopped and what it was. Don’t round down. The four-minute calls are the ones you’d forget.' },
     { table: ['What a page of the log looks like', ['When', 'What', 'Minutes'], [['Tue 7:40 AM', 'Texted crew about the new door code', '10'], ['Tue 12:15 PM', 'Called back a quote request, no answer', '5'], ['Tue 5:50 PM', 'Wrote two quotes', '45'], ['Tue 9:20 PM', 'Found out who hasn’t paid', '35'], ['One day', '', '95']], 'An example, not a real customer. At 95 minutes a day, five days a week, that’s almost 8 hours.'] },
@@ -68,7 +68,7 @@ export const GUIDES = [
     { tool: 'admin' },
     { h: 'Step 4: Be fair about it', p: 'You only gain that money if you fill the hours with paid work, or if having the evening back is worth it to you. If you’re short of customers and have time to spare, help with admin isn’t what you need first. Finding customers is.' },
     { check: ['This week', ['Put a sheet of paper by the phone', 'Log every call, quote, invoice and schedule change', 'Count Friday’s missed calls', 'Put your numbers in the calculator', 'Circle the two jobs that took the longest']] }] },
-  { slug: 'assistant-or-employee', art: 'people', h: 'An assistant, or an employee?', d: 'What each one really costs and involves, including when we’re the wrong choice.', has: 'Five-question check, cost table, interview script', body: [
+  { slug: 'assistant-or-employee', path: 'virtual-assistant-vs-in-house-hire', art: 'people', h: 'An assistant, or an employee?', d: 'What each one really costs and involves, including when we’re the wrong choice.', has: 'Five-question check, cost table, interview script', body: [
     'When the admin gets to be too much, most owners start writing a job ad. Before you post it, spend five minutes on whether the job needs a person in the building, or just needs a person.',
     { tool: 'fit' },
     { h: 'The cost, side by side', p: 'These figures are for 160 hours a month. The employee’s wage is the U.S. median for administrative assistants, $23.23 an hour (Bureau of Labor Statistics, May 2025).' },
