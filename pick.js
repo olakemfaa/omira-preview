@@ -1,0 +1,26 @@
+// The industries: one symbol each, and our own list in place of the browser's plain dropdown. A hidden <select> still holds the choice.
+const D = {
+  cleaning: '<path d="M9 9h6l2 3v8a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 20v-8z"/><path d="M10 9V4.5h5.5L17.5 7M10 6.5H7.5M7 15h10"/><path d="M20.5 3v.01M20.5 6.5v.01M22 4.800v.01"/>',
+  landscaping: '<path d="M11 20A7 7 0 0 1 9.800 6.100C15.5 5 17 4.480 19 2c1 2 2 4.180 2 8 0 5.5-4.780 10-10 10z"/><path d="M2 21c0-3 1.850-5.360 5.080-6C9.5 14.520 12 13 13 12"/>',
+  bookkeeping: '<rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M8 6.5h8M8 11.5v.01M12 11.5v.01M16 11.5v.01M8 15v.01M12 15v.01M8 18.5v.01M12 18.5v.01M16 15v3.5"/>',
+  print: '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
+  hvac: '<path d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940z"/>',
+  agency: '<path d="M3 11l18-5v12L3 14zM11.600 16.800a3 3 0 1 1-5.800-1.600"/>',
+  daycare: '<rect x="14" y="2" width="8" height="8" rx="1"/><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/>',
+  gym: '<path d="M7 5.5v13M17 5.5v13M3.5 9v6M20.5 9v6M7 12h10"/>',
+  other: '<path d="M12 5v14M5 12h14"/>' };
+export const icon = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${D[k] || D.other}</svg>`;
+export function pick(sel, small, named) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pk'; b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false'); sel.hidden = true; sel.after(b);
+  const face = () => { const o = sel.selectedOptions[0]; b.innerHTML = `<i>${icon(o.value)}</i><span>${small ? `<small>${small}</small>` : ''}<b>${o.textContent}</b></span>`; b.setAttribute('aria-label', `${small || named}: ${o.textContent}`); }; face();
+  let box = null, at = 0; const O = [...sel.options];
+  const close = back => { if (!box) return; box.remove(); box = null; b.setAttribute('aria-expanded', 'false'); removeEventListener('scroll', away, true); removeEventListener('resize', shut); removeEventListener('hashchange', shut); document.removeEventListener('pointerdown', out, true); if (back) b.focus({ preventScroll: true }); }, shut = () => close(false), away = e => { if (!box?.contains(e.target)) close(false); }, out = e => { if (box && !box.querySelector('.pl').contains(e.target) && !b.contains(e.target)) { close(false); } };
+  const mark = i => { at = (i + O.length) % O.length; box.querySelectorAll('li').forEach((l, j) => l.classList.toggle('at', j === at)); const u = box.querySelector('ul'); u.setAttribute('aria-activedescendant', `pk${at}`); u.children[at].scrollIntoView({ block: 'nearest' }); };
+  const take = i => { sel.selectedIndex = i; face(); close(true); sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true })); };
+  const open = () => { box = document.createElement('div'); box.className = 'pb'; box.innerHTML = `<div class="pl"><h2>Industries we serve</h2><ul role="listbox" tabindex="-1" aria-label="Industries we serve">${O.map((o, i) => `<li role="option" id="pk${i}" aria-selected="${o.selected}"><i>${icon(o.value)}</i><b>${o.textContent}</b></li>`).join('')}</ul></div>`; document.body.append(box); b.setAttribute('aria-expanded', 'true');
+    const p = box.firstChild, u = p.querySelector('ul'); if (innerWidth >= 760) { const r = b.getBoundingClientRect(), h = p.offsetHeight, w = p.offsetWidth; p.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + 'px'; p.style.top = (r.bottom + 10 + h < innerHeight - 8 ? r.bottom + 10 : Math.max(80, r.top - h - 10)) + 'px'; }
+    u.focus({ preventScroll: true }); mark(sel.selectedIndex); let t = 0; u.onpointermove = e => { const i = [...u.children].indexOf(e.target.closest('li')); if (i >= 0 && i !== at) mark(i); }; u.onclick = e => { const i = [...u.children].indexOf(e.target.closest('li')); if (i >= 0) take(i); };
+    u.onkeydown = e => { const k = e.key, m = { ArrowDown: at + 2, ArrowUp: at - 2, ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: O.length - 1 }[k]; if (m !== undefined) { e.preventDefault(); mark((k === 'ArrowDown' && m >= O.length) ? (at % 2 ? 0 : Math.min(1, O.length - 1)) : (k === 'ArrowUp' && m < 0) ? O.length - 1 : m); } else if (k === 'Enter' || k === ' ') { e.preventDefault(); take(at); } else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } else if (k === 'Tab') close(true); else if (k.length === 1) { const i = O.findIndex((_, j) => O[(at + 1 + j) % O.length].textContent.toLowerCase().startsWith(k.toLowerCase())); if (i >= 0) mark(at + 1 + i); } };
+    addEventListener('scroll', away, true); addEventListener('resize', shut); addEventListener('hashchange', shut); document.addEventListener('pointerdown', out, true); };
+  b.onclick = () => box ? close(true) : open(); b.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!box) open(); } }; return b;
+}

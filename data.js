@@ -6,7 +6,7 @@ export const RATE = { full: 3.75, part: 4.75, fullHours: 160, minHours: 80, wage
 export const ORDER = ['cleaning', 'landscaping', 'bookkeeping', 'print', 'hvac', 'agency', 'daycare', 'gym'];
 export const BIZ = {
   cleaning: {
-    slug: 'cleaning-companies', a: 'a cleaning company', name: 'Cleaning companies', face: 'sofia', h1: 'Virtual assistants for cleaning companies',
+    slug: 'cleaning-companies', a: 'a cleaning company', name: 'Cleaning Companies', face: 'sofia', h1: 'Virtual assistants for cleaning companies',
     lead: 'You can’t answer the phone with gloves on. Your assistant can. Quotes, bookings, crew changes and invoices get handled while you’re on the job.',
     jobs: [
       { tag: 'Send a quote', min: 25, out: { kind: 'Quote, sent', head: [['To', 'Denise Kline, Kline Dental'], ['Subject', 'Your cleaning quote for 118 3rd Street']], body: p('Hi Denise,', 'Thank you for calling today. Here is your price for cleaning 118 3rd Street three evenings a week.', T([['4,500 sq ft office', 'Mon, Wed, Fri after 6 PM'], ['Restrooms, floors, trash, kitchen', 'Every visit'], ['Monthly price', '$1,170']]), 'Could we walk through it together on Thursday at 10:30? It takes about 15 minutes.'), }, caught: 'The building listing says 5,400 sq ft, not 4,500. I told her the price is for 4,500 and that we’ll measure on Thursday, so you aren’t locked into the wrong number.' },
@@ -20,7 +20,7 @@ export const BIZ = {
     keep: 'Walking the building, setting your prices, hiring and firing, and the cleaning itself.',
   },
   landscaping: {
-    slug: 'landscaping-companies', a: 'a landscaping company', name: 'Landscaping', face: 'daniel', h1: 'Virtual assistants for landscaping companies',
+    slug: 'landscaping-companies', a: 'a landscaping company', name: 'Landscaping Companies', face: 'daniel', h1: 'Virtual assistants for landscaping companies',
     lead: 'You can’t hear the phone over a mower, and nobody leaves a message anymore. Your assistant answers, prices the yard from your sheet, and moves the week around when it rains.',
     jobs: [
       { tag: 'Price a yard', min: 35, out: { kind: 'Quote, accepted', head: [['To', 'Greg Nolan, 14 Birch Lane'], ['Subject', 'Your weekly lawn price']], body: p('Hi Greg,', 'Thank you for asking. Here’s the price for the same service your neighbor has.', T([['Mow, edge and blow', 'Every Tuesday'], ['Lawn size', 'About 7,000 sq ft'], ['A month', '$220']]), 'We’re next door this Tuesday, so we could start then. Would that work?'), }, caught: 'We’re already at number 12 every Tuesday. I put Greg on the same day, so it’s one stop for the truck and not two.' },
@@ -46,7 +46,7 @@ export const BIZ = {
     keep: 'Closing the books, tax questions, advice, and anything that needs your sign-off.',
   },
   print: {
-    slug: 'print-shops', a: 'a print shop', name: 'Print shops', face: 'daniel', h1: 'Virtual assistants for print shops',
+    slug: 'print-shops', a: 'a print shop', name: 'Print Shops', face: 'daniel', h1: 'Virtual assistants for print shops',
     lead: 'The press can’t run on a file nobody sent or a proof nobody approved. Your assistant chases both, and answers “is my order ready?” before it’s asked.',
     jobs: [
       { tag: 'Take an order', min: 20, out: { kind: 'Job ticket, ready to price', head: [['Customer', 'Erin Smith'], ['Needed by', 'Friday, January 15']], body: p(T([['Invitations', '90, 5 × 7 in, two sides'], ['Paper', '130 lb cotton cover'], ['Envelopes', '90, A7, white'], ['Artwork', 'Arriving Wednesday, PDF'], ['Proof due', 'Thursday, January 7']]), 'She’d like to see the paper first. Two samples are set aside at the counter under her name.'), }, caught: 'She has 150 guests, but most are couples. She only needs 90 invitations. She was grateful, and she’s asking us for the menus too.' },
@@ -60,7 +60,7 @@ export const BIZ = {
     keep: 'Running the press, color decisions, your rate card, and anything at the front counter.',
   },
   hvac: {
-    slug: 'hvac-plumbing', a: 'an HVAC or plumbing company', name: 'HVAC & plumbing', face: 'marcus', h1: 'Virtual assistants for HVAC and plumbing',
+    slug: 'hvac-plumbing', a: 'an HVAC or plumbing company', name: 'HVAC & Plumbing', face: 'marcus', h1: 'Virtual assistants for HVAC and plumbing',
     lead: 'When nobody picks up, the customer calls the next company on the list. Your assistant picks up, books the job and gets the details to your tech.',
     jobs: [
       { tag: 'Handle a no-heat call', min: 20, out: { kind: 'Job booked, tech told', head: [['Customer', 'Mr. and Mrs. Whitman, 42 Elm Street'], ['Booked', 'Today, 2:00 to 3:00 PM, Mike']], body: p(T([['System', 'Gas furnace, about 14 years old'], ['Problem', 'Runs 2 minutes, then shuts off'], ['Thermostat', 'New batteries, still the same'], ['Getting in', 'Side door. Small dog, friendly']]), 'Mike has all of this on his phone. The Whitmans have his name and will get a text when he’s 20 minutes away.'), }, caught: 'Before anything else I asked if they could smell gas. They couldn’t. If they had, I’d have told them to leave and call the gas company first.' },
@@ -74,7 +74,7 @@ export const BIZ = {
     keep: 'Diagnosing the problem, setting prices, and any call that needs a licensed tech.',
   },
   agency: {
-    slug: 'marketing-agencies', a: 'a marketing agency', name: 'Marketing agencies', face: 'sofia', h1: 'Virtual assistants for marketing agencies',
+    slug: 'marketing-agencies', a: 'a marketing agency', name: 'Marketing Agencies', face: 'sofia', h1: 'Virtual assistants for marketing agencies',
     lead: 'Your team is hired to do client work, not to rebuild the same report every month. Your assistant takes the reporting, scheduling and admin off them.',
     jobs: [
       { tag: 'Build a client report', min: 75, out: { kind: 'Client report, ready to check', head: [['Client', 'Bloom Dental'], ['Month', 'December, against November']], body: p(T([['Leads', '56, up from 50'], ['Change', '+12%'], ['Cost per lead', '$31, down from $34'], ['Best ad', 'New patient offer, 22 leads']]), 'What I’d tell them: small, real growth, and the new patient ad deserves more of the budget in January.'), }, caught: 'The dashboard says leads rose 40%. But 14 came in one hour from the same address. I took them out before your client found them.' },
@@ -165,11 +165,14 @@ export const FAQ = [
     ['Which industries do you work with?', 'Cleaning companies, landscapers, bookkeepers, print shops, HVAC and plumbing, marketing agencies, daycares and gyms. If your business is similar, ask us on a call.'],
     ['Which tools do they use?', 'Yours, through logins you control. If a tool is new to them, they learn it on their own time, not yours.'],
     ['Can my whole team share one assistant?', 'Yes. We agree the priorities at the start, so everyone knows whose work comes first.'],
+    ['What can’t they do?', 'Anything that needs a person in the building: opening up, signing for deliveries, serving a counter. For that, hire locally. We’ll say so on the call.'],
+    ['How do I know what got done?', 'A short message at the end of the day, and one page every Friday: what’s finished, what’s waiting on you and what’s next.'],
     ['Will they do things without asking me?', 'Only the things you’ve said are fine. Anything with your name, your money or your reputation on it waits for your yes until you tell us otherwise.'],
   ]],
   ['The people', [
     ['Where are the assistants?', 'In Nigeria, where English is the language of school and business. They work your business hours. The cost of living there is why the price is lower. It isn’t a sign of lower quality.'],
     ['How do you choose them?', 'Skills tests, a written and spoken English assessment, reference checks and a paid trial task. Then you meet your shortlist yourself, on a call, before you pick anyone.'],
+    ['What hours do they work?', 'Yours. Lagos is five or six hours ahead of New York, depending on the time of year, so your morning is their afternoon.'],
     ['What if it isn’t the right fit?', 'Tell us. We match you with someone else at no extra cost, and we handle the handover.'],
     ['Do I get the same person every day?', 'Yes. One dedicated assistant who learns how you work, not a call center.'],
   ]],
@@ -177,6 +180,7 @@ export const FAQ = [
     ['What does it cost?', 'Full-time is $3.75 an hour, 160 hours a month, which is $600. Part-time is $4.75 an hour with a minimum of 80 hours a month, which is $380.'],
     ['Are there other fees?', 'No recruiting fee, no payroll tax and no equipment to buy.'],
     ['Am I locked in?', 'No long contract. Plans run month to month, and you can change your hours as you need.'],
+    ['Should I pick full-time or part-time?', 'Add up the hours you’d hand over. Above about 126 hours a month, full-time costs less than part-time. The pricing page has a calculator.'],
     ['How soon can we start?', 'We aim to have your assistant working within about a week of your yes.'],
   ]],
   ['Your information', [
@@ -184,9 +188,4 @@ export const FAQ = [
     ['Do they need my bank login?', 'No. They can prepare and send invoices without it. Your bank account stays with you.'],
     ['What happens if we stop?', 'We hand back everything they were working on, written down, and every login is closed.'],
   ]],
-];
-export const GUIDES = [
-  { slug: 'tasks-to-hand-over', h: '7 jobs to hand over first', d: 'The calls, quotes and admin that eat your week, in the order I’d let them go.', body: ['If you run a small business, you probably do three jobs: the work you’re paid for, winning customers, and the admin that holds it together. The third one is the easiest to hand over.', ['1. Calls and requests', 'Every missed call is a customer who might book someone else. An assistant answers, finds out what they need and books the next step.'], ['2. Quotes and follow-ups', 'Quotes that go out late, or never get followed up, are lost work. They go out from your price sheet, and someone checks in until the customer decides.'], ['3. Scheduling', 'Moving jobs, appointments and staff around takes far longer than it should. Hand it over and the calendar stays right without you touching it.'], ['4. Invoices and reminders', 'Getting paid on time is easier when the invoice goes out the day the work is done, with a polite reminder after that.'], ['5. Customer updates', 'Order status, appointment reminders and “ready for pickup” messages stop the “any update?” calls.'], ['6. Reviews', 'Ask after every job, and answer the ones you get.'], ['7. Records', 'Keeping your customer list and spreadsheets up to date is steady, repeatable work. It’s ideal to hand over.'], ['Where to start', 'Pick the two that cost you the most evenings. Hand those over first, see the hours come back, then add more.']] },
-  { slug: 'what-admin-costs', h: 'What is admin really costing you?', d: 'A simple way to put a number on it, with one week and a pen.', body: ['Admin feels small because it comes in small pieces: a call here, an invoice there. Added up over a year, it can be one of the biggest costs that never shows up on a bill.', ['Count the hours', 'For one week, write down every block of time you spend on calls, emails, scheduling, quotes and invoices.'], ['Put a price on them', 'Multiply those hours by what an hour of your time is worth when you’re doing paid work. Ten hours a week is more than 500 hours a year.'], ['Add what you can’t see', 'Missed calls, quotes nobody followed up and invoices paid late all cost money too.'], ['Compare it with help', 'With an assistant there’s no recruiting fee, payroll tax or equipment. You pay for the hours.']] },
-  { slug: 'assistant-or-employee', h: 'An assistant, or an employee?', d: 'What each one really involves, including when we’re the wrong choice.', body: ['When the admin gets too much, most owners think about hiring someone. It’s worth comparing the two before you post the job ad.', ['Cost', 'An employee comes with a salary plus recruiting, payroll tax, benefits, equipment and a desk. With an assistant you pay for the hours, and the overhead is ours.'], ['Time to start', 'Hiring can take weeks of ads and interviews. We aim to have an assistant working with you within about a week of your yes.'], ['Room to change', 'A full-time job is hard to shrink in a quiet month. An assistant’s hours can change month to month.'], ['When an employee is better', 'If the job needs someone in the building, such as opening the door, handling stock or serving a counter, hire locally.'], ['When an assistant is better', 'If the work happens on a phone or a laptop, an assistant can do it for less.']] },
 ];
